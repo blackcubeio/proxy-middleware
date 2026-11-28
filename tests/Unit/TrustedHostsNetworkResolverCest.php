@@ -17,7 +17,7 @@ use ReflectionMethod;
 use ReflectionProperty;
 
 /**
- * Unit tests for the only behavioural change vs upstream:
+ * Unit tests for the CIDR behavioural change vs upstream:
  * withTrustedIps() now accepts CIDR ranges in addition to plain IPs.
  *
  * These tests focus on:
@@ -25,9 +25,9 @@ use ReflectionProperty;
  *   2. Immutability (with* returns a new instance)
  *   3. End-to-end CIDR matching via isTrustedIp() (private, reached via reflection)
  *
- * We deliberately do NOT exercise process() — the PSR-7 plumbing is unchanged
- * from upstream. The Blackcube-specific contract is entirely in withTrustedIps()
- * and the ability of isTrustedIp() to match against CIDR entries.
+ * We do NOT exercise process() here: the package ships no PSR-7 implementation
+ * in its dev dependencies. Its one change vs upstream — the standard port set
+ * from the resolved protocol — is therefore not covered by this suite.
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license

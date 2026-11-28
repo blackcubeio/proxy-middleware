@@ -36,10 +36,14 @@ use function is_string;
  * The upstream class rejects any entry that is not a plain IP, even though
  * its matching logic (based on {@see IpRanges}) already supports CIDR ranges.
  * Since every piece of state in the upstream class is private, we cannot
- * extend it cleanly; the class is duplicated here and the only behavioural
- * change is the validation in `withTrustedIps()`, which now also accepts
- * entries like "10.0.0.0/8". The code follows the Blackcube coding standard;
- * the logic is the upstream one.
+ * extend it cleanly; the class is duplicated here. The code follows the
+ * Blackcube coding standard; the logic is the upstream one, with two
+ * behavioural changes:
+ *  - the validation in `withTrustedIps()` also accepts entries like
+ *    "10.0.0.0/8";
+ *  - a resolved protocol without a resolved port sets the standard port of
+ *    that protocol (443 for https, 80 for http) on the request URI, instead
+ *    of leaving the port of the internal server.
  *
  * Forked from yiisoft/proxy-middleware (BSD-3-Clause).
  * Original code: Copyright (c) 2008 Yii Software (https://www.yiiframework.com/).
@@ -113,6 +117,10 @@ class TrustedHostsNetworkResolver implements MiddlewareInterface
     private const ALLOWED_PROTOCOLS = [
         self::PROTOCOL_HTTP,
         self::PROTOCOL_HTTPS,
+    ];
+    private const DEFAULT_PORTS = [
+        self::PROTOCOL_HTTP => 80,
+        self::PROTOCOL_HTTPS => 443,
     ];
 
     private const PORT_MIN = 1;
@@ -310,7 +318,13 @@ class TrustedHostsNetworkResolver implements MiddlewareInterface
                 $uri = $uri->withHost($host);
             }
 
+            // A proxy that tells the protocol but not the port — or whose
+            // protocol is forced — means the standard port: otherwise the URI
+            // would keep the internal server's one, "https://host:80".
             $port = $connectionChainItem['port'];
+            if ($port === null && $protocol !== null) {
+                $port = self::DEFAULT_PORTS[$protocol];
+            }
             if ($port !== null) {
                 $uri = $uri->withPort($port);
             }

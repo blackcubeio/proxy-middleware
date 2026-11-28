@@ -23,7 +23,11 @@ The upstream `TrustedHostsNetworkResolver::withTrustedIps()` rejects any entry t
 | `10.0.0.0/33`       | rejected           | rejected  |
 | `not-an-ip`         | rejected           | rejected  |
 
-Every internal state field in the upstream class is `private`, so clean extension is not possible — the class is duplicated and `withTrustedIps()` is the only behavioural change.
+Every internal state field in the upstream class is `private`, so clean extension is not possible — the class is duplicated, with two behavioural changes: `withTrustedIps()` accepts CIDR ranges, and the port follows the protocol (see below).
+
+### Port behind a TLS proxy
+
+A proxy often tells the protocol without the port — or tells neither, and the protocol is forced by configuration. Upstream then leaves the port of the internal server on the request URI, which yields `https://example.com:80/`. This fork sets the standard port of the resolved protocol (443 for `https`, 80 for `http`) when no port was resolved; a port sent by the proxy still wins, and without a resolved protocol the port is left untouched.
 
 ## Usage
 
@@ -39,7 +43,7 @@ $middleware = (new TrustedHostsNetworkResolver())
     ]);
 ```
 
-All other methods (`withForwardedHeaderGroups()`, `withTypicalForwardedHeaders()`, `withConnectionChainItemsAttribute()`, `process()`) behave identically to the upstream — see the [upstream docs](https://github.com/yiisoft/proxy-middleware) for details.
+The other configuration methods (`withForwardedHeaderGroups()`, `withTypicalForwardedHeaders()`, `withConnectionChainItemsAttribute()`) behave identically to the upstream, and so does `process()` apart from the port rule above — see the [upstream docs](https://github.com/yiisoft/proxy-middleware) for details.
 
 ## Validation rules
 

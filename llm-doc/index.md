@@ -1,6 +1,6 @@
 # blackcube/proxy-middleware — LLM index
 
-**Role:** PSR-15 middleware resolving the client IP and the request URI (scheme, host, port) behind trusted proxies. Copy of `Yiisoft\ProxyMiddleware\TrustedHostsNetworkResolver` whose `withTrustedIps()` also accepts CIDR ranges; the rest follows yiisoft/proxy-middleware 1.0.3.
+**Role:** PSR-15 middleware resolving the client IP and the request URI (scheme, host, port) behind trusted proxies. Copy of `Yiisoft\ProxyMiddleware\TrustedHostsNetworkResolver` whose `withTrustedIps()` also accepts CIDR ranges and whose `process()` sets the standard port of the resolved protocol when no port was resolved; the rest follows yiisoft/proxy-middleware 1.0.3.
 
 ## Package card
 

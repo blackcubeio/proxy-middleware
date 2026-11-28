@@ -30,7 +30,7 @@ Header names are lower-cased. Protocols allowed: `http`, `https` (case-sensitive
    The chain is walked from `REMOTE_ADDR` towards the client (header values reversed).
 3. Headers listed in `typicalForwardedHeaders` but not part of the matched group are removed from the request.
 4. Walk: the first item is always validated; the walk continues while the current IP is trusted; it stops on an untrusted IP, on a private IP after the first item, on an item without IP, or on the identifier `unknown`. The last reached item gives the client IP and the URI parts.
-5. URI: `withScheme(protocol)`, `withHost(host)`, `withPort(port)` for the non-null parts of that item.
+5. URI: `withScheme(protocol)`, `withHost(host)`, `withPort(port)` for the non-null parts of that item. A protocol without a port sets the standard port of that protocol (`https` → 443, `http` → 80): the URI does not keep the port of the internal server. Without a protocol, the port is left untouched.
 6. Attributes: `requestClientIp` = item IP; the chain attribute (if configured) = the validated items (first item + trusted ones).
 
 ## Measured cases (`10.0.0.0/8` trusted unless stated)

@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ## [1.0.1] - 2026-11-28
 
 ### Fixed

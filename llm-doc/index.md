@@ -8,7 +8,7 @@
 |---|---|
 | Namespace | `Blackcube\ProxyMiddleware` |
 | Class | `TrustedHostsNetworkResolver` (implements `MiddlewareInterface`) |
-| Requires | PHP ^8.2, `yiisoft/proxy-middleware` ^1.0 (its exceptions `InvalidConnectionChainItemException`, `RfcProxyParseException`; `IpHelper` / `IpRanges` from yiisoft/network-utilities, `HeaderValueHelper` from yiisoft/http). No Blackcube dependency. |
+| Requires | PHP ^8.2, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/http-server-middleware` ^1.0, `yiisoft/http` ^1.4, `yiisoft/proxy-middleware` ^1.0 (its exceptions `InvalidConnectionChainItemException`, `RfcProxyParseException`; `IpHelper` / `IpRanges` from yiisoft/network-utilities, `HeaderValueHelper` from yiisoft/http). No Blackcube dependency. |
 | Yii config | No config-plugin: the application declares the trusted IPs and places the middleware. |
 | License | BSD-3-Clause (upstream copyright kept in `LICENSE.md`) |
 

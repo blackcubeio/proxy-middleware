@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Declares the packages its code uses and used to receive through other dependencies: `psr/http-message`,
+  `psr/http-server-handler`, `psr/http-server-middleware`, `yiisoft/http`.
+
 ## [1.1.0] - 2026-12-02
 
 ## [1.0.1] - 2026-11-28

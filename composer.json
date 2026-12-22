@@ -27,6 +27,10 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0",
+        "yiisoft/http": "^1.4",
         "yiisoft/proxy-middleware": "^1.0"
     },
     "require-dev": {
@@ -45,7 +49,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         }
     },
     "config": {

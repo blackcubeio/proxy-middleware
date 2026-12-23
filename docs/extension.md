@@ -65,7 +65,7 @@ namespace App\Proxy;
 use Blackcube\ProxyMiddleware\TrustedHostsNetworkResolver;
 use Psr\Http\Message\RequestInterface;
 
-final class IdentifierResolver extends TrustedHostsNetworkResolver
+class IdentifierResolver extends TrustedHostsNetworkResolver
 {
     /**
      * @param array<string, string> $identifiers Identifier (for example "_hidden") => IP.
@@ -131,7 +131,8 @@ The attribute name stays `TrustedHostsNetworkResolver::ATTRIBUTE_REQUEST_CLIENT_
 
 | Element | Reason |
 |---|---|
-| Chain building, walk, private range rule, URI rewrite, header filtering | `private` methods |
+| Chain building, walk, private range rule, header filtering | `private` methods |
+| URI rewrite | inside `process()`, which can only be overridden whole |
 | Configuration state | `private` properties, set only through the `with*()` methods |
 | Allowed protocols (`http`, `https`), RFC directives, port bounds, standard ports | `private` constants |
 | `Yiisoft\ProxyMiddleware\TrustedHostsNetworkResolver` | not a parent class: this class is a copy of it |

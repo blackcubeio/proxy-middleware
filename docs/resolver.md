@@ -130,7 +130,7 @@ With a group of separate headers (`X-Forwarded-*`):
   the client: `X-Forwarded-For: client, proxy1, proxy2` gives `REMOTE_ADDR`, `proxy2`, `proxy1`, `client`;
 - the protocol, host and port headers are read as single values and copied into every item, `REMOTE_ADDR` included;
   a list such as `X-Forwarded-Proto: https, http` is not split and fails validation; an empty header or the value `0`
-  counts as absent.
+  counts as absent, except for a protocol header configured with a mapping or a callable, which receives `0`.
 
 With the RFC `Forwarded` group:
 
@@ -200,7 +200,7 @@ headers whenever the IP header is present, including when `REMOTE_ADDR` is not t
 | `ip` | `string` | IP of the hop |
 | `protocol` | `?string` | `http`, `https` or `null` |
 | `host` | `?string` | forwarded host |
-| `port` | `?int` | forwarded port |
+| `port` | `?int` | forwarded port; for an item resolved by `reverseObfuscateIpIdentifier()`, the string it returned |
 | `ipIdentifier` | `?string` | RFC 7239 identifier (`_hidden`) when the `for` directive held one, otherwise `null` |
 
 ## Examples
@@ -264,7 +264,8 @@ The exceptions thrown by `process()` are not caught by the middleware. Place it 
 | same | bracketed value that is not an IPv6 | `Enclosing in square brackets assumes presence of valid IPv6, "..." given.` |
 | `RuntimeException` | protocol header value absent from the mapping | `Unable to resolve "yes" protocol via mapping.` |
 | same | protocol callable returns `null` | `Unable to resolve "..." protocol via callable.` |
-| same | protocol callable returns another value than `http` or `https` | `Value returned from callable for protocol header must be a valid protocol. ...` |
+| same | protocol callable returns a non-empty string other than `http` or `https` | `Value returned from callable for protocol header must be a valid protocol. ...` |
 | same | invalid data returned by `reverseObfuscateIpIdentifier()` | see [extension.md](extension.md) |
+| `InvalidArgumentException` | protocol callable returns `''` or a non-string | `Value returned from callable for protocol header must be non-empty string.` |
 
 Both `Yiisoft\ProxyMiddleware\Exception` classes extend `Exception`.

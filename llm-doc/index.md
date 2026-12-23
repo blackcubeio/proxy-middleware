@@ -18,7 +18,7 @@
 - The client IP is set as the request attribute `requestClientIp` (`TrustedHostsNetworkResolver::ATTRIBUTE_REQUEST_CLIENT_IP`); `null` when there is no `REMOTE_ADDR`.
 - Without trusted IPs, the client IP is `REMOTE_ADDR`.
 - With a matched group of separate headers (`X-Forwarded-*`), the URI scheme, host and port come from that group even when `REMOTE_ADDR` is not trusted (same as yiisoft): every chain item, `REMOTE_ADDR` included, carries them (`TrustedHostsNetworkResolver.php:461-474`). With the RFC `Forwarded` group, the `REMOTE_ADDR` item has the IP only (`:444`, `:452-455`) and the walk stops on it when it is not trusted (`:689-695`): scheme, host and port are left unchanged.
-- Header groups are tried in order (default: RFC `Forwarded`, then `X-Forwarded-*`); the first group whose IP header is non-empty wins; typical forwarded headers of the other groups are removed from the request.
+- Header groups are tried in order (default: RFC `Forwarded`, then `X-Forwarded-*`); the first group whose IP header is non-empty wins; the typical forwarded headers that are not part of the used group are removed from the request (`src/TrustedHostsNetworkResolver.php:413`).
 - An invalid IP, protocol, host or port in a forwarded header throws (`InvalidConnectionChainItemException`, `RfcProxyParseException`): the middleware does not catch it.
 
 ## Parts

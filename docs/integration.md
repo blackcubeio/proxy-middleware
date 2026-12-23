@@ -28,8 +28,8 @@ returned by the method, so the immutable `with*()` methods can be used in a defi
 
 ### Trusted IPs from the environment
 
-The proxy addresses usually depend on the deployment. The Blackcube starters read them from the environment variable
-`APP_TRUSTED_HOSTS`, a comma-separated list, through their `App\AppEnvironment::getTrustedHosts()` method (application
+The proxy addresses usually depend on the deployment. The Blackcube Yii starter (`starter`) reads them from the environment
+variable `APP_TRUSTED_HOSTS`, a comma-separated list, through its `App\AppEnvironment::getTrustedHosts()` method (application
 code, not part of this package), in `config/web/di/proxy.php`:
 
 ```php
@@ -138,8 +138,9 @@ When `withConnectionChainItemsAttribute('proxyChain')` is configured, the reques
 chain items:
 
 ```php
-/** @var list<array{ip: string, protocol: ?string, host: ?string, port: ?int, ipIdentifier: ?string}>|null $chain */
+/** @var list<array{ip: string, protocol: ?string, host: ?string, port: int|string|null, ipIdentifier: ?string}>|null $chain */
 $chain = $request->getAttribute('proxyChain');
 ```
 
-The content of this list is described in [resolver.md](resolver.md#attributes).
+The content of this list is described in [resolver.md](resolver.md#attributes); `port` is a string only for an item
+resolved by `reverseObfuscateIpIdentifier()`.

@@ -14,7 +14,8 @@ Configuration (trusted IPs, header groups, typical headers, chain attribute) goe
 
 | Element | Reason |
 |---|---|
-| Chain building, walk, private-IP rule, URI rewrite, header filtering | `private` methods |
+| Chain building, walk, private-IP rule, header filtering | `private` methods |
+| URI rewrite | inside the public `process()` (`src/TrustedHostsNetworkResolver.php:309-330`): overriding it means rewriting the whole method |
 | Configuration state | `private` properties, set only by the `with*()` methods |
 | Allowed protocols, RFC directives, port bounds | `private const` |
 | Upstream `Yiisoft\ProxyMiddleware\TrustedHostsNetworkResolver` | not extended: this class is a copy (every upstream state member is `private`) |
